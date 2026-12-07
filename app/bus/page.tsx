@@ -51,9 +51,12 @@ function firstSearchParam(value: string | string[] | undefined) {
 }
 
 function isValidDepartureDate(value: string) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-    const date = new Date(`${value}T00:00:00Z`);
-    return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+    if (!value) return false;
+    const match = value.match(/^(\d{4}-\d{2}-\d{2})/);
+    if (!match) return false;
+    const normalizedDate = match[1];
+    const date = new Date(`${normalizedDate}T00:00:00Z`);
+    return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === normalizedDate;
 }
 
 type BusLandingPageProps = {

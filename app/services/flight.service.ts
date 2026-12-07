@@ -3,20 +3,27 @@ import api from "../lib/axios";
 import type { FareQuoteRequest, FlightSearchRequest } from "../types/flights";
 
 function formatDateForApi(date: string): string {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+  if (!date) {
     throw new Error("Invalid date format");
   }
 
-  const parsed = new Date(`${date}T00:00:00Z`);
+  // Extract YYYY-MM-DD from various formats (ISO string, datetime, etc.)
+  const match = date.match(/^(\d{4}-\d{2}-\d{2})/);
+  if (!match) {
+    throw new Error("Invalid date format");
+  }
+  const normalizedDate = match[1];
+
+  const parsed = new Date(`${normalizedDate}T00:00:00Z`);
 
   if (
     Number.isNaN(parsed.getTime()) ||
-    parsed.toISOString().slice(0, 10) !== date
+    parsed.toISOString().slice(0, 10) !== normalizedDate
   ) {
     throw new Error("Invalid travel date");
   }
 
-  const [year, month, day] = date.split("-");
+  const [year, month, day] = normalizedDate.split("-");
 
   return `${day}${month}${year}`;
 }
