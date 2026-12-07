@@ -155,21 +155,39 @@ export default function FlightSearchPage({
 
         if (controller.signal.aborted) return;
 
+        // Handle potential array values from searchParams
+        const from = Array.isArray(params.from) ? params.from[0] : params.from;
+        const to = Array.isArray(params.to) ? params.to[0] : params.to;
+        const departure = Array.isArray(params.departure) ? params.departure[0] : params.departure;
+        const returnDate = Array.isArray(params.returnDate) ? params.returnDate[0] : params.returnDate;
+        const multiCity = Array.isArray(params.multiCity) ? params.multiCity[0] : params.multiCity;
+        const tripType = Array.isArray(params.tripType) ? params.tripType[0] : params.tripType;
+        const passengers = Array.isArray(params.passengers) ? params.passengers[0] : params.passengers;
+        const children = Array.isArray(params.children) ? params.children[0] : params.children;
+        const infants = Array.isArray(params.infants) ? params.infants[0] : params.infants;
+        const travelClass = Array.isArray(params.travelClass) ? params.travelClass[0] : params.travelClass;
+        const fareType = Array.isArray(params.fareType) ? params.fareType[0] : params.fareType;
+
         const flightParams: FlightSearchParams = {
-          from: params.from || "DEL",
-          to: params.to || "BOM",
-          departure: params.departure || "",
-          returnDate: params.returnDate,
-          multiCity: params.multiCity,
-          tripType: params.tripType || "One Way",
-          passengers: Number(params.passengers || "1"),
-          children: Number(params.children || "0"),
-          infants: Number(params.infants || "0"),
-          travelClass: params.travelClass || "Economy",
-          fareType: params.fareType || "Regular",
+          from: from || "DEL",
+          to: to || "BOM",
+          departure: departure || "",
+          returnDate,
+          multiCity,
+          tripType: tripType || "One Way",
+          passengers: Number(passengers || "1"),
+          children: Number(children || "0"),
+          infants: Number(infants || "0"),
+          travelClass: travelClass || "Economy",
+          fareType: fareType || "Regular",
         };
 
         setSearchInfo(flightParams);
+
+        // Validate departure date is provided
+        if (!departure) {
+          throw new Error("Please select a departure date to search for flights.");
+        }
 
         // Call flight API service
         const data = await searchFlight(flightParams, controller.signal);

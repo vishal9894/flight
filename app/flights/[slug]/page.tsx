@@ -155,7 +155,7 @@ export default async function FlightRoutePage({ params }: RoutePageProps) {
                             initialSearch={{
                                 from: route.originCode,
                                 to: route.destinationCode,
-                                departure: "",
+                                departure: new Date().toISOString().slice(0, 10),
                                 tripType: "One Way",
                                 passengers: 1,
                                 travelClass: "Economy",

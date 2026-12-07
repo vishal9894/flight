@@ -4,13 +4,13 @@ import type { FareQuoteRequest, FlightSearchRequest } from "../types/flights";
 
 function formatDateForApi(date: string): string {
   if (!date) {
-    throw new Error("Invalid date format");
+    throw new Error("Invalid date format: date is empty or undefined");
   }
 
   // Extract YYYY-MM-DD from various formats (ISO string, datetime, etc.)
   const match = date.match(/^(\d{4}-\d{2}-\d{2})/);
   if (!match) {
-    throw new Error("Invalid date format");
+    throw new Error(`Invalid date format: "${date}" - expected YYYY-MM-DD format`);
   }
   const normalizedDate = match[1];
 
@@ -20,7 +20,7 @@ function formatDateForApi(date: string): string {
     Number.isNaN(parsed.getTime()) ||
     parsed.toISOString().slice(0, 10) !== normalizedDate
   ) {
-    throw new Error("Invalid travel date");
+    throw new Error(`Invalid travel date: "${normalizedDate}"`);
   }
 
   const [year, month, day] = normalizedDate.split("-");
