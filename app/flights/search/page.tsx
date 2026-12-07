@@ -659,7 +659,7 @@ export default function FlightSearchPage({
           )}
 
           {/* Error State */}
-          {!loading && error && (
+          {/* {!loading && error && (
             <div
               role="alert"
               className="rounded-2xl border border-[#EAE7EF] bg-white px-6 py-16 text-center"
@@ -684,7 +684,7 @@ export default function FlightSearchPage({
                 Try Again
               </button>
             </div>
-          )}
+          )} */}
 
           {/* Empty State */}
           {!loading && !error && filteredFlights.length === 0 && (
