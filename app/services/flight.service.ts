@@ -52,14 +52,12 @@ export const searchFlight = async (
   const from = params.from.trim().toUpperCase();
   const to = params.to.trim().toUpperCase();
 
- 
-
-  
+  const formattedDate = formatDateForApi(params.departure);
 
   const queryParams = {
     from,
     to,
-    date: formatDateForApi(params.departure),
+    date: formattedDate,
     adults: params.passengers,
     children: params.children ?? 0,
     infants: params.infants ?? 0,
@@ -68,6 +66,13 @@ export const searchFlight = async (
     ...(params.multiCity ? { multiCity: params.multiCity } : {}),
   };
 
+  // Debug logging
+  console.log('Flight search request:', {
+    url: '/flight/search',
+    params: queryParams,
+    baseURL: process.env.NEXT_PUBLIC_API_BASE_URL,
+  });
+
   const response = await api.get(
     "/flight/search",
     {
@@ -75,6 +80,8 @@ export const searchFlight = async (
       signal,
     }
   );
+
+  console.log('Flight search response:', response.data);
 
   return response.data;
 };

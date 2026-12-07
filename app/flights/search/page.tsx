@@ -189,10 +189,15 @@ export default function FlightSearchPage({
           throw new Error("Please select a departure date to search for flights.");
         }
 
+        // Debug log
+        console.log('Searching flights with params:', flightParams);
+
         // Call flight API service
         const data = await searchFlight(flightParams, controller.signal);
 
         if (controller.signal.aborted) return;
+
+        console.log('Flight search response:', data);
 
         const processed = processFlightData(data);
 
@@ -201,6 +206,8 @@ export default function FlightSearchPage({
         if (controller.signal.aborted || axios.isCancel(err)) {
           return;
         }
+
+        console.error('Flight search error:', err);
 
         if (axios.isAxiosError(err)) {
           const message = err.response?.data?.message;

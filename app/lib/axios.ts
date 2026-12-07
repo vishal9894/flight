@@ -8,6 +8,11 @@ const api = axios.create({
   timeout: 15000,
 });
 
+// Debug: Log the base URL in development
+if (process.env.NODE_ENV === 'development') {
+  console.log('API Base URL:', process.env.NEXT_PUBLIC_API_BASE_URL);
+}
+
 // Add auth token to requests
 api.interceptors.request.use((config) => {
   if (typeof window !== "undefined") {
@@ -15,6 +20,10 @@ api.interceptors.request.use((config) => {
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
+  }
+  // Debug: Log request URL in development
+  if (process.env.NODE_ENV === 'development') {
+    console.log('API Request:', config.method?.toUpperCase(), config.url, config.baseURL);
   }
   return config;
 });
@@ -38,6 +47,22 @@ api.interceptors.response.use(
         window.location.replace("/");
       }
     }
+    
+    // Debug: Log error details
+    if (process.env.NODE_ENV === 'development') {
+      console.error('API Error:', {
+        message: error.message,
+        status: error.response?.status,
+        statusText: error.response?.statusText,
+        url: error.config?.url,
+        baseURL: error.config?.baseURL,
+        data: error.response?.data,
+      });
+    } else if (process.env.NODE_ENV === 'production') {
+      // In production, log minimal error info
+      console.error('API Error:', error.message);
+    }
+    
     return Promise.reject(error);
   }
 );
