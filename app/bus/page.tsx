@@ -4,7 +4,7 @@ import { ArrowRight, BadgeCheck, MapPinned, ShieldCheck, Ticket, Wallet } from '
 import BusCard from '../components/bookingCards/BusCard';
 import { BUS_CITIES, busRoots, POPULAR_BUS_CITIES } from '../data/bus/busRoots';
 import { COMPANY } from '../data/company';
-import type { BusSearchRequest } from '../services/bus.service';
+import type { BusSearchRequest } from "../types/bus";
 
 type BusRoute = (typeof busRoots)[number];
 type BusFeature = {

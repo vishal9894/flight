@@ -14,7 +14,7 @@ import Skeleton from "../components/Skeleton";
 import type {
   BusSearchRequest,
   BusSearchResult,
-} from "../services/bus.service";
+} from "../types/bus";
 
 interface BusSearchResultsProps {
   request: BusSearchRequest;
@@ -414,9 +414,9 @@ export default function BusSearchResults({
             ) : (
               <div className="space-y-3">
                 {visibleBuses.map((bus, index) => {
-                  const amenities = bus.Amenities?.map(({ Name }) => Name).filter(Boolean) ?? [];
+                  const amenities = bus.Amenities?.map(({ Name }: { Name: string }) => Name).filter(Boolean) ?? [];
                   const policies = bus.CancellationPolicies?.map(
-                    ({ PolicyString }) => PolicyString,
+                    ({ PolicyString }: { PolicyString: string }) => PolicyString,
                   ).filter(Boolean) ?? [];
                   const typeLabels = busTypes(bus);
                   const busKey = `${bus.SrdvIndex ?? "bus"}-${bus.ResultIndex}-${index}`;
@@ -527,7 +527,7 @@ export default function BusSearchResults({
                       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#F0ECF5] px-4 py-2.5 text-[10px] text-[#696573] sm:px-5">
                         <div className="flex flex-wrap gap-x-3 gap-y-1">
                           {amenities.length > 0 ? (
-                            amenities.map((amenity) => (
+                            amenities.map((amenity: string) => (
                               <span key={amenity} className="inline-flex items-center gap-1">
                                 <Check size={11} className="text-[#0F9D6E]" />
                                 {amenity}
@@ -546,7 +546,7 @@ export default function BusSearchResults({
                               </span>
                             </summary>
                             <ul className="mt-2 space-y-1 text-right text-[#696573]">
-                              {policies.map((policy, policyIndex) => (
+                              {policies.map((policy: string, policyIndex: number) => (
                                 <li key={`${busKey}-policy-${policyIndex}`}>
                                   {policy}
                                 </li>

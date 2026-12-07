@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
 import BusSearchResults from "../BusSearchResults";
 import { BUS_CITIES } from "../../data/bus/busRoots";
-import type { BusSearchRequest } from "../../services/bus.service";
+import type { BusSearchRequest } from "../../types/bus";
 
 type SearchParams = {
   from?: string | string[];

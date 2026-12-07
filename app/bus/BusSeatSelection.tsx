@@ -24,7 +24,7 @@ import type {
   BusSeat,
   BusSeatLayoutResponse,
   BusSeatRow,
-} from "../services/bus.service";
+} from "../types/bus";
 
 interface BusSeatSelectionProps {
   request: BusSearchRequest;
@@ -315,21 +315,21 @@ export default function BusSeatSelection({
         const droppingPoints = bus.DroppingPoints ?? [];
         setSelectedBoardingId(
           boardingPoints.find(
-            (point) => pointKey(point) === initialBoardingId,
+            (point: BusPoint) => pointKey(point) === initialBoardingId,
           )
             ? initialBoardingId
             : boardingPoints[0]
-              ? pointKey(boardingPoints[0])
-              : "",
+            ? pointKey(boardingPoints[0])
+            : "",
         );
         setSelectedDroppingId(
           droppingPoints.find(
-            (point) => pointKey(point) === initialDroppingId,
+            (point: BusPoint) => pointKey(point) === initialDroppingId,
           )
             ? initialDroppingId
             : droppingPoints[0]
-              ? pointKey(droppingPoints[0])
-              : "",
+            ? pointKey(droppingPoints[0])
+            : "",
         );
         const availableSeats = [
           ...getDeckRows(layoutResponse.data.Result).flat(),
@@ -710,7 +710,7 @@ export default function BusSeatSelection({
 
             {currentPoints.length > 0 ? (
               <div role="radiogroup" className="mt-3 max-h-[330px] space-y-2 overflow-y-auto pr-1">
-                {currentPoints.map((point) => {
+                {currentPoints.map((point: BusPoint) => {
                   const selected =
                     pointTab === "boarding"
                       ? pointKey(point) === selectedBoardingId
